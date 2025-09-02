@@ -1,0 +1,50 @@
+<!-- send-money.component.html -->
+<div class="d-flex flex-column min-vh-100 bg-white overflow-hidden" style="font-family: 'Manrope', 'Noto Sans', sans-serif;">
+  <header class="d-flex justify-content-between align-items-center border-bottom px-4 py-3">
+    <div class="d-flex align-items-center gap-2 text-dark">
+      <div>
+        <!-- SVG Logo -->
+        <svg width="24" height="24" fill="currentColor" viewBox="0 0 48 48">
+          <path d="M8.578 8.578c-3.05 3.05-5.127 6.936-5.968 11.166-.841 4.23-.409 8.615 1.242 12.6 1.65 3.985 4.445 7.391 8.031 9.787 3.587 2.397 7.803 3.676 12.117 3.676s8.53-1.279 12.117-3.676c3.586-2.396 6.381-5.802 8.032-9.787 1.65-3.985 2.083-8.37 1.241-12.6-.84-4.23-2.918-8.116-5.968-11.166L24 24 8.578 8.578z"/>
+        </svg>
+      </div>
+      <h2 class="h5 mb-0 fw-bold">SKYTM</h2>
+    </div>
+
+    <div class="d-flex gap-3">
+      <button class="btn btn-light d-flex align-items-center justify-content-center p-2" routerLink="/home">
+      <!-- Close Icon -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256">
+        <path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/>
+      </svg>
+    </button>
+    </div>
+  </header>
+
+  <main class="container py-4 flex-grow-1 flexContainer">
+    <div class="card">
+    <h3 class="fs-2 fw-bold mb-4">Send money</h3>
+
+    <div class="mb-4">
+      <input type="text" [(ngModel)]="amount" placeholder="Enter Amount" class="form-control form-control-lg bg-light border-0" style=" max-width: 300px;" />
+    </div>
+
+    <h4 class="fs-5 fw-bold mb-3">To</h4>
+
+    <select [(ngModel)]="phoneNumber" class="form-select mb-4" style="max-width: 300px;">
+      <option value="" disabled selected>Select a recipient</option>
+    @for(i of person; track i.userId){
+      <option value="{{i.phoneNumber}}">{{i.username}}</option>
+    }
+    </select>
+
+    <div class="list-group mb-4">
+        <input [(ngModel)]="phoneNumber" type="tel" class="form-control" placeholder="Enter phone number" style="max-width: 300px;" />
+    </div>
+
+    <div class="d-grid">
+      <button class="btn btn-primary btn-lg fw-bold" style="width: 100px;" (click)="sendMoney()">Send</button>
+    </div>
+    </div>
+  </main>
+</div>

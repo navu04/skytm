@@ -1,0 +1,57 @@
+<div class="container-fluid py-4" style="font-family: 'Manrope', 'Noto Sans', sans-serif;">
+  <div class="row">
+
+    <!-- Main Dashboard -->
+    <div class="col-md" style="margin-right: 10px;">
+      <div class="mb-4">
+        <h2 class="fw-bold"> <i class="bi bi-grid"></i> Dashboard</h2>
+      </div>
+
+      <div class="row mb-4">
+        <div class="col-md-4">
+          <div class="card p-3 bg-light">
+            <p class="mb-1 fw-medium">Total Balance</p>
+            <h4>{{totalBalance | currency:'INR'}}</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0"> <i class="bi bi-credit-card"></i> Recent Transactions</h5>
+        <button class="btn btn-sm btn-outline-danger" (click)="deleteAllTransactions()">Delete All History</button>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-bordered">
+          <thead class="table-light">
+            <tr>
+              <th>Transaction ID</th>
+              <th>Receiver ID</th>
+              <th>Receiver Name</th>
+              <th>Receiver Phone</th>
+              <th>Transaction Type</th>
+              <th>Transaction Date</th>
+              <th>Initial Amount</th>
+              <th>Transfer Amount</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let txn of transactions">
+              <td>{{ txn.transactionId }}</td>
+              <td>{{ txn.receiverId }}</td>
+              <td>{{ txn.receiverName }}</td>
+              <td>{{ txn.receiverPhoneNumber }}</td>
+              <td>{{ txn.transactionType }}</td>
+              <td>{{ txn.transactionDate | date:'short'}}</td>
+              <td>{{ txn.initialAmount }}</td>
+              <td>{{ txn.transferAmount }}</td>
+              <td>
+                <button class="btn btn-sm btn-outline-danger" (click)="deleteTransaction(txn.transactionId)">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

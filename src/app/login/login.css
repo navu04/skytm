@@ -1,0 +1,61 @@
+/* Original styling with custom purple buttons */
+
+/* Original styling with custom purple buttons */
+
+/* Primary button styling - elegant purple (KEEP AS IS) */
+.btn {
+  background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%);
+  border: none !important;
+  border-radius: 10px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 10px rgba(139, 92, 246, 0.2);
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+  color: white;
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(139, 92, 246, 0.2);
+}
+
+/* Secondary button (toggle form) styling - subtle (KEEP AS IS) */
+.btn.fw-light {
+  background: transparent;
+  color: #6b7280;
+  border: 1.5px solid #d1d5db !important;
+  font-weight: 500 !important;
+  text-transform: none;
+  letter-spacing: 0.2px;
+  box-shadow: none;
+}
+
+.btn.fw-light:hover {
+  background: #f9fafb;
+  color: #8b5cf6;
+  border-color: #c4b5fd !important;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(139, 92, 246, 0.1);
+}
+
+/* Loading animation for buttons */
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Focus ring removal for custom styling */
+.btn:focus {
+  outline: none !important;
+}

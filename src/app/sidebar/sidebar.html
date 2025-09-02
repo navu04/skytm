@@ -1,0 +1,24 @@
+<div class="col" style="height: 100%; overflow-y: hidden; overflow-x: hidden;">
+      <div class=" card p-3 m-2" style="height: 100%; overflow-y: auto; overflow-x: hidden; background-color: #f8f9fa; border-radius: 8px; max-height: 600px;">
+        <div class="d-flex align-items-center mb-4">
+          
+          <div class="mb-0" style="display: flex;align-items: center;padding-left: 0;"><i class="bi bi-person-fill me-2"></i><h6>{{username}}</h6></div>
+        </div>
+
+        <div class="d-grid gap-2">
+            <button class="btn btn-light text-start" routerLink="/home">
+            <i class="bi bi-house-fill me-2"></i>Home
+          </button>
+          <button class="btn btn-light text-start" routerLink="/add-money">
+            <i class="bi bi-plus-square-fill me-2"></i>Add Money
+          </button>
+          <button class="btn btn-light text-start" routerLink="/transfer-money">
+            <i class="bi bi-arrow-right me-2"></i>Transfer Money
+          </button>
+          <button class="btn btn-light text-start" (click)="logoutHandler()">
+            <i class="bi bi-box-arrow-right me-2"></i> Logout
+          </button>
+          
+        </div>
+      </div>
+    </div>
